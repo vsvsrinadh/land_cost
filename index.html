@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Cost Calculator</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f4f4;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        background:white;
+        padding:25px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+        width:350px;
+    }
+
+    h2{
+        text-align:center;
+        color:#333;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+        border:1px solid #ccc;
+        border-radius:5px;
+        box-sizing:border-box;
+    }
+
+    button{
+        width:100%;
+        padding:10px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#218838;
+    }
+
+    .result{
+        margin-top:15px;
+        padding:10px;
+        background:#e9f7ef;
+        border-radius:5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Land Cost Calculator</h2>
+
+    <label>Total Cents</label>
+    <input type="number" id="totalCents" placeholder="Example: 100">
+
+    <label>Total Amount (₹)</label>
+    <input type="number" id="totalAmount" placeholder="Example: 5000000">
+
+    <label>Required Cents</label>
+    <input type="number" id="requiredCents" placeholder="Example: 5">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let totalCents = parseFloat(document.getElementById("totalCents").value);
+    let totalAmount = parseFloat(document.getElementById("totalAmount").value);
+    let requiredCents = parseFloat(document.getElementById("requiredCents").value);
+
+    if (!totalCents || !totalAmount || !requiredCents) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let costPerCent = totalAmount / totalCents;
+    let requiredAmount = costPerCent * requiredCents;
+
+    document.getElementById("result").innerHTML = `
+        <strong>Cost Per Cent:</strong> ₹${costPerCent.toFixed(2)} <br><br>
+        <strong>Amount for ${requiredCents} Cents:</strong> ₹${requiredAmount.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
